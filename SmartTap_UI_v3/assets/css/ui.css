@@ -1,0 +1,266 @@
+/* SmartTap v3 UI — clean wireframe-style design */
+
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --accent: #2a72de;
+  --accent-light: #e9f0ff;
+  --text: #222;
+  --text-light: #555;
+  --border: #e0e4ea;
+  --radius: 12px;
+  --shadow: 0 2px 6px rgba(0,0,0,0.08);
+  --transition: 0.25s ease;
+  --font: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: var(--font);
+  color: var(--text);
+}
+
+/* ---------- Layout ---------- */
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  background: var(--card);
+  width: 230px;
+  padding: 20px;
+  border-right: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.sidebar h3 {
+  margin-top: 0;
+  font-size: 20px;
+  color: var(--accent);
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar ul li {
+  margin-bottom: 10px;
+}
+
+.sidebar ul li a {
+  display: block;
+  padding: 10px;
+  border-radius: var(--radius);
+  color: var(--text);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.sidebar ul li a:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+.main {
+  flex: 1;
+  padding: 30px;
+}
+
+/* ---------- Cards and Containers ---------- */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.cards .card {
+  flex: 1;
+  min-width: 180px;
+  text-align: center;
+}
+
+.cards .card h3 {
+  color: var(--accent);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* ---------- Login Page ---------- */
+.page-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.login-card {
+  width: 340px;
+  padding: 30px;
+  text-align: center;
+}
+
+.login-card h2 {
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.login-card input,
+.login-card select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  outline: none;
+  transition: var(--transition);
+}
+
+.login-card input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(42,114,222,0.15);
+}
+
+.login-card button {
+  width: 100%;
+  background: var(--accent);
+  border: none;
+  padding: 10px;
+  color: #fff;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.login-card button:hover {
+  background: #185dc7;
+}
+
+.muted {
+  font-size: 13px;
+  color: var(--text-light);
+  margin-top: 10px;
+}
+
+/* ---------- Tables ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+th, td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: var(--accent-light);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+tr:hover td {
+  background: #f8fbff;
+}
+
+/* ---------- Buttons ---------- */
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 500;
+}
+
+button:hover {
+  background: #1c5bd1;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ---------- Inputs ---------- */
+input, select {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(42,114,222,0.1);
+}
+
+/* ---------- Student Display (Security page) ---------- */
+#studentDisplay {
+  display: none;
+  text-align: center;
+  margin-top: 20px;
+}
+
+#studentPhoto {
+  width: 140px;
+  height: 140px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: var(--shadow);
+}
+
+#studentName {
+  font-size: 20px;
+  margin-top: 10px;
+  font-weight: 600;
+}
+
+#studentSection, #studentTime {
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+/* ---------- Scrollbars ---------- */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.2);
+  border-radius: 4px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 800px) {
+  .layout {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .cards {
+    flex-direction: column;
+  }
+}
